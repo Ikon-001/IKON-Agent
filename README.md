@@ -1,16 +1,24 @@
 # IKON Agent
 
-I am building an AI agent from scratch, one layer at a time, to understand how agents work from the inside. I write every layer by hand without an agent framework, and I score each layer with an eval before I tag it.
+I am building an AI agent in Python from scratch, one layer at a time, without an agent framework. Every layer is tested with an eval and tagged in git, so the progress is measurable.
+
+## How it works
+
+The agent runs a loop. The model reads the question and decides whether it needs a tool, my code runs that tool, the result goes back to the model, and the cycle repeats until the model can answer. The agent currently has three tools: a calculator, a tool that lists documents, and a tool that reads a document. A step limit and error handling stop the loop from running away or crashing.
+
+## Evaluation
+
+`eval.py` runs nine questions three times each and checks both the answer and which tool the agent used. The current score is 27/27. The test set is small, so I treat the score as a record of progress and not as proof of reliability, and I will make the test harder as the agent grows.
 
 ## Layers
 
-| Layer | What it adds                                                                       | Eval score | Tag       |
-| ----- | ---------------------------------------------------------------------------------- | ---------- | --------- |
-| 1     | A hand-written tool-calling loop on Groq, with a calculator and two document tools | 27/27      | `layer-1` |
-
-## What I learned in Layer 1
-
-The model decides for itself whether to use a tool, so a tool being available does not mean it gets used. My first eval showed the agent doing arithmetic in its head, and one change to the system message fixed that. A question with no answer in my documents passed only one time in three until I told the agent to read every document before giving up, after which it passed every time. The eval is small, with nine questions run three times each, so I treat the score as a record of progress and not as proof of reliability.
+| Layer | What it adds                                                    | Status      | Tag       |
+| ----- | --------------------------------------------------------------- | ----------- | --------- |
+| 1     | Tool-calling loop on Groq, with a calculator and document tools | Done, 27/27 | `layer-1` |
+| 2     | Memory across sessions                                          | Planned     |           |
+| 3     | Search over real documents                                      | Planned     |           |
+| 4     | Planning and self-checking                                      | Planned     |           |
+| 5     | Remote control through Telegram                                 | Planned     |           |
 
 ## Run it
 
@@ -25,4 +33,4 @@ py agent.py
 py eval.py
 ```
 
-My API key lives only in my terminal session and never in a file in this repository.
+The API key lives only in the terminal session and is never stored in this repository.
